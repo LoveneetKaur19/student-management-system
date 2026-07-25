@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card p-4 shadow">
+
+<h2 class="text-center mb-4">Login</h2>
+
+<form method="POST">
+
+<input type="email"
+class="form-control mb-3"
+name="email"
+placeholder="Enter Email"
+required>
+
+<input type="password"
+class="form-control mb-3"
+name="password"
+placeholder="Enter Password"
+required>
+
+<button class="btn btn-primary w-100">
+Login
+</button>
+
+</form>
+
+<br>
+
+<p class="text-center">
+Don't have an account?
+<a href="/signup">Signup</a>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

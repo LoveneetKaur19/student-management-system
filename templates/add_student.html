@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+<h2 class="text-center">Add Student</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="text"
+class="form-control mb-3"
+name="roll_number"
+placeholder="Roll Number"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="name"
+placeholder="Student Name"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="branch"
+placeholder="Branch"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="semester"
+placeholder="Semester"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="phone"
+placeholder="Phone">
+
+<input type="email"
+class="form-control mb-3"
+name="email"
+placeholder="Email">
+
+<input type="number"
+class="form-control mb-3"
+name="marks"
+placeholder="Marks">
+
+<input type="number"
+class="form-control mb-3"
+name="attendance"
+placeholder="Attendance %">
+
+<label>Student Photo</label>
+
+<input type="file"
+class="form-control mb-3"
+name="photo">
+
+<button class="btn btn-success w-100">
+
+Save Student
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

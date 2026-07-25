@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Welcome {{ username }}</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card bg-primary text-white text-center shadow">
+<div class="card-body">
+<h3>{{ students }}</h3>
+<p>Total Students</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-success text-white text-center shadow">
+<div class="card-body">
+<h3>{{ total_branches }}</h3>
+<p>Total Branches</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-warning text-dark text-center shadow">
+<div class="card-body">
+<h3>{{ avg_attendance }}%</h3>
+<p>Average Attendance</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-danger text-white text-center shadow">
+<div class="card-body">
+{% if topper %}
+<h5>{{ topper.name }}</h5>
+<p>{{ topper.marks }} Marks</p>
+{% else %}
+<p>No Data</p>
+{% endif %}
+</div>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<h4>Recent Students</h4>
+
+<table class="table table-striped">
+
+<tr>
+
+<th>Roll No</th>
+
+<th>Name</th>
+
+<th>Branch</th>
+
+<th>Semester</th>
+
+</tr>
+
+{% for student in recent_students %}
+
+<tr>
+
+<td>{{ student.roll_number }}</td>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.branch }}</td>
+
+<td>{{ student.semester }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="mt-3">
+
+<a href="/add_student" class="btn btn-success">Add Student</a>
+
+<a href="/view_students" class="btn btn-primary">View Students</a>
+
+<a href="/search_students" class="btn btn-warning">Search</a>
+
+<a href="/logout" class="btn btn-danger">Logout</a>
+
+</div>
+
+{% endblock %}

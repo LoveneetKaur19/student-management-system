@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+<h2 class="text-center mb-4">
+Update Student
+</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="text"
+class="form-control mb-3"
+name="roll_number"
+value="{{ student.roll_number }}"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="name"
+value="{{ student.name }}"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="branch"
+value="{{ student.branch }}"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="semester"
+value="{{ student.semester }}"
+required>
+
+<input type="text"
+class="form-control mb-3"
+name="phone"
+value="{{ student.phone }}">
+
+<input type="email"
+class="form-control mb-3"
+name="email"
+value="{{ student.email }}">
+
+<input type="number"
+class="form-control mb-3"
+name="marks"
+value="{{ student.marks }}">
+
+<input type="number"
+class="form-control mb-3"
+name="attendance"
+value="{{ student.attendance }}">
+
+<label>Change Photo</label>
+
+<input type="file"
+class="form-control mb-3"
+name="photo">
+
+<button class="btn btn-primary w-100">
+Update Student
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

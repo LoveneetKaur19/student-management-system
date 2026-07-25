@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Search Student</h2>
+
+<form method="POST">
+
+<div class="input-group mb-3">
+
+<input type="text"
+class="form-control"
+name="keyword"
+placeholder="Search by Roll No, Name or Branch"
+required>
+
+<button class="btn btn-primary">
+Search
+</button>
+
+</div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Roll No</th>
+
+<th>Name</th>
+
+<th>Branch</th>
+
+<th>Semester</th>
+
+<th>Marks</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.roll_number }}</td>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.branch }}</td>
+
+<td>{{ student.semester }}</td>
+
+<td>{{ student.marks }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
