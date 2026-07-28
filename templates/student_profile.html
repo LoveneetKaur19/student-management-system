@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2>{{ student.name }}</h2>
+
+<hr>
+
+<p><b>Roll Number :</b> {{ student.roll_number }}</p>
+
+<p><b>Branch :</b> {{ student.branch }}</p>
+
+<p><b>Semester :</b> {{ student.semester }}</p>
+
+<p><b>Phone :</b> {{ student.phone }}</p>
+
+<p><b>Email :</b> {{ student.email }}</p>
+
+<p><b>Marks :</b> {{ student.marks }}</p>
+
+<p><b>Attendance :</b> {{ student.attendance }}%</p>
+
+<p><b>Status :</b> {{ student.status }}</p>
+
+<p><b>Total Fee :</b> ₹{{ student.total_fee }}</p>
+
+<p><b>Paid Fee :</b> ₹{{ student.paid_fee }}</p>
+
+<p><b>Due Fee :</b> ₹{{ student.due_fee }}</p>
+
+<p><b>Fee Status :</b> {{ student.fee_status }}</p>
+
+{% if student.photo %}
+
+<img src="{{ url_for('static', filename='uploads/' + student.photo) }}"
+width="180">
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

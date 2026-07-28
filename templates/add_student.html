@@ -6,6 +6,12 @@
 
 <h2 class="text-center">Add Student</h2>
 
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary mb-3">
+    ← Back to Dashboard
+</a>
+
+
 <form method="POST" enctype="multipart/form-data">
 
 <input type="text"
@@ -51,6 +57,31 @@ placeholder="Marks">
 class="form-control mb-3"
 name="attendance"
 placeholder="Attendance %">
+
+
+<label>Status</label>
+
+<select class="form-control mb-3" name="status">
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+<option value="Passed">Passed</option>
+<option value="Failed">Failed</option>
+
+</select>
+
+<label>Total Fee</label>
+
+<input type="number"
+class="form-control mb-3"
+name="total_fee">
+
+<label>Paid Fee</label>
+
+<input type="number"
+class="form-control mb-3"
+name="paid_fee">
+
+
 
 <label>Student Photo</label>
 

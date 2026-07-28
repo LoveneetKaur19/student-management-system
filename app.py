@@ -5,6 +5,8 @@ from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
 from werkzeug.utils import secure_filename
+from sqlalchemy import func
+
 
 
 
@@ -35,6 +37,12 @@ class Students(db.Model):
     marks = db.Column(db.Float)
     attendance = db.Column(db.Float)
     photo = db.Column(db.String(200))
+
+    status = db.Column(db.String(20))
+    total_fee = db.Column(db.Float)
+    paid_fee = db.Column(db.Float)
+    due_fee = db.Column(db.Float)
+    fee_status = db.Column(db.String(20))
         
 
 
@@ -118,13 +126,16 @@ def dashboard():
     total_branches = db.session.query(Students.branch).distinct().count()
     topper = Students.query.order_by(Students.marks.desc()).first()
 
-    avg_attendance = db.session.query(
-        db.func.avg(Students.attendance)
-    ).scalar()
+    avg_attendance = db.session.query(db.func.avg(Students.attendance)).scalar()
 
-    recent_students = Students.query.order_by(
-        Students.id.desc()
-    ).limit(5).all()
+    recent_students = Students.query.order_by(Students.id.desc()).limit(5).all()
+
+
+    total_fee = db.session.query(func.sum(Students.total_fee)).scalar() or 0
+    paid_fee = db.session.query(func.sum(Students.paid_fee)).scalar() or 0
+    due_fee = db.session.query(func.sum(Students.due_fee)).scalar() or 0
+    paid_students = Students.query.filter_by(fee_status="Paid").count()
+    pending_students = Students.query.filter_by(fee_status="Pending").count()
 
     return render_template(
         'dashboard.html',
@@ -133,7 +144,13 @@ def dashboard():
         total_branches=total_branches,
         topper=topper,
         avg_attendance=round(avg_attendance or 0, 2),
-        recent_students=recent_students
+        recent_students=recent_students,
+
+        total_fee=total_fee,
+        paid_fee=paid_fee,
+        due_fee=due_fee,
+        paid_students=paid_students,
+        pending_students=pending_students
     )
 
 
@@ -164,6 +181,11 @@ def add_student():
     if request.method == 'POST':
 
         photo = request.files['photo']
+        total_fee = float(request.form['total_fee'])
+        paid_fee = float(request.form['paid_fee'])
+        due_fee = total_fee - paid_fee
+        fee_status = "Paid" if due_fee == 0 else "Pending"
+
 
         filename = ""
 
@@ -181,8 +203,13 @@ def add_student():
             email=request.form['email'],
             marks=float(request.form['marks']),
             attendance=float(request.form['attendance']),
-            photo=filename
+            status=request.form['status'],
+            photo=filename,
 
+            total_fee=total_fee,
+            paid_fee=paid_fee,
+            due_fee=due_fee,
+            fee_status=fee_status
         )
 
         db.session.add(total_students)
@@ -238,6 +265,13 @@ def update_student(id):
             photo.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
             total_students.photo = filename
 
+        total_students.status = request.form['status']
+        total_students.total_fee = float(request.form['total_fee'])
+        total_students.paid_fee = float(request.form['paid_fee'])
+        total_students.due_fee = total_students.total_fee - total_students.paid_fee
+        total_students.fee_status = "Paid" if total_students.due_fee == 0 else "Pending"
+
+
         db.session.commit()
 
         flash("Student Updated Successfully!", "success")
@@ -285,9 +319,28 @@ def search_students():
         students = Students.query.filter(
             (Students.roll_number.contains(keyword)) |
             (Students.name.contains(keyword)) |
-            (Students.branch.contains(keyword))
+            (Students.branch.contains(keyword)) |
+            (Students.status.contains(keyword))
         ).all()
 
+    return render_template(
+        "search_students.html",
+        students=students
+    )
+
+
+
+@app.route('/student/<int:id>')
+def student_profile(id):
+
+    student = Students.query.get_or_404(id)
+
+    return render_template(
+        'student_profile.html',
+        student=student
+    )
+
+    
     return render_template(
         "search_students.html",
         students=students
