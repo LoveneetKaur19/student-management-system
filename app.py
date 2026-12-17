@@ -304,20 +304,16 @@ def update_student(id):
 
 #delete student
 
-@app.route('/delete_student/<int:id>')
+@app.route("/delete/<int:id>")
 def delete_student(id):
-
-    if 'user_id' not in session:
-        return redirect('/login')
-
-    total_students = Students.query.get_or_404(id)
-
-    db.session.delete(total_students)
+    if "user_id" not in session:
+        return redirect("/login")
+    s = db.get_or_404(Students, id)
+    Attendance.query.filter_by(student_id=id).delete()
+    db.session.delete(s)
     db.session.commit()
-
-    flash("Student Deleted Successfully!", "success")
-
-    return redirect('/view_students')
+    flash("Student deleted")
+    return redirect("/dashboard")
 
 
 #search student
