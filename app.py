@@ -44,7 +44,25 @@ class Students(db.Model):
     due_fee = db.Column(db.Float)
     fee_status = db.Column(db.String(20))
         
+delete route
 
+class Attendance(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, nullable=False)
+    day = db.Column(db.Date, nullable=False)
+    present = db.Column(db.Boolean, nullable=False)
+
+def update_fees(s):
+    s.total_fee = s.total_fee or 0
+    s.paid_fee = s.paid_fee or 0
+    s.due_fee = max(s.total_fee - s.paid_fee, 0)
+    s.fee_status = "Paid" if s.due_fee == 0 else "Pending"
+
+def update_attendance(s):
+    q = Attendance.query.filter_by(student_id=s.id)
+    total = q.count()
+    present = q.filter_by(present=True).count()
+    s.attendance = round(present * 100 / total, 1) if total else 0
 
 #home route
 
